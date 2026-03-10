@@ -10,4 +10,4 @@ public class Main2{
 		System.out.println(String.join(""," **   ** ","  **   **  ","  **       ","      **"));
 		System.out.println(String.join("","   ***   ","    ***    ","  **       ","   ***"));
 	}
-}
+}s
