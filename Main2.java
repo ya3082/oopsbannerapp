@@ -1,58 +1,87 @@
 public class Main2{
 	public static void main(String [] args){
 		
+static class CharacterPatternMap {
+        private char character;
+        private String[] pattern;
+
+        
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        
+        public char getCharacter() {
+            return character;
+        }
+
+        
+        public String[] getPattern() {
+            return pattern;
+        }
+    }
+
+    
     static String[] getOPattern() {
         return new String[]{
-            String.join("", " ***  "),
-            String.join("", "*   * "),
-            String.join("", "*   * "),
-            String.join("", "*   * "),
-            String.join("", "*   * "),
-            String.join("", "*   * "),
-            String.join("", " ***  ")
+                " ***  ",
+                "*   * ",
+                "*   * ",
+                "*   * ",
+                "*   * ",
+                "*   * ",
+                " ***  "
         };
     }
 
-    
     static String[] getPPattern() {
         return new String[]{
-            String.join("", "***** "),
-            String.join("", "*   * "),
-            String.join("", "*   * "),
-            String.join("", "***** "),
-            String.join("", "*     "),
-            String.join("", "*     "),
-            String.join("", "*     ")
+                "***** ",
+                "*   * ",
+                "*   * ",
+                "***** ",
+                "*     ",
+                "*     ",
+                "*     "
         };
     }
 
-    
     static String[] getSPattern() {
         return new String[]{
-            String.join("", " *****"),
-            String.join("", "*     "),
-            String.join("", "*     "),
-            String.join("", " **** "),
-            String.join("", "     *"),
-            String.join("", "     *"),
-            String.join("", "***** ")
+                " *****",
+                "*     ",
+                "*     ",
+                " **** ",
+                "     *",
+                "     *",
+                "***** "
         };
     }
 
     public static void main(String[] args) {
 
-        String[] o = getOPattern();
-        String[] p = getPPattern();
-        String[] s = getSPattern();
+        
+        CharacterPatternMap[] letters = {
+                new CharacterPatternMap('O', getOPattern()),
+                new CharacterPatternMap('P', getPPattern()),
+                new CharacterPatternMap('S', getSPattern())
+        };
+
+        String word = "OOPS";
 
         
-        String[] banner = new String[7];
-        for (int i = 0; i < 7; i++) {
-            banner[i] = o[i] + o[i] + p[i] + s[i];
-        }
+        for (int row = 0; row < 7; row++) {
+            StringBuilder line = new StringBuilder();
 
-        
-        for (String line : banner) {
+            for (char ch : word.toCharArray()) {
+                for (CharacterPatternMap map : letters) {
+                    if (map.getCharacter() == ch) {
+                        line.append(map.getPattern()[row]);
+                    }
+                }
+            }
+
             System.out.println(line);
         }
     }
