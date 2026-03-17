@@ -1,28 +1,23 @@
-public class Main2{
-	public static void main(String [] args){
-		
-static class CharacterPatternMap {
+public class Main2 {
+
+    static class CharacterPatternMap {
         private char character;
         private String[] pattern;
 
-        
         public CharacterPatternMap(char character, String[] pattern) {
             this.character = character;
             this.pattern = pattern;
         }
 
-        
         public char getCharacter() {
             return character;
         }
 
-        
         public String[] getPattern() {
             return pattern;
         }
     }
 
-    
     static String[] getOPattern() {
         return new String[]{
                 " ***  ",
@@ -61,7 +56,6 @@ static class CharacterPatternMap {
 
     public static void main(String[] args) {
 
-        
         CharacterPatternMap[] letters = {
                 new CharacterPatternMap('O', getOPattern()),
                 new CharacterPatternMap('P', getPPattern()),
@@ -70,7 +64,6 @@ static class CharacterPatternMap {
 
         String word = "OOPS";
 
-        
         for (int row = 0; row < 7; row++) {
             StringBuilder line = new StringBuilder();
 
